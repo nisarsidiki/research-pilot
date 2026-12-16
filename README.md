@@ -1,13 +1,392 @@
-# ResearchPilot — Phase 2.9 modular migration
+# ResearchPilot – AI-Powered Research Assistant
 
-Merge the contents of this archive into the existing Google Drive ResearchPilot folder and desktop repository. Do not delete existing data, notebooks or .git. Back up conflicting files before replacement. Merge .gitignore.example into your existing .gitignore (review data/ exclusion). No credentials included.
+ResearchPilot is an AI-powered research assistant designed to simplify academic research through **Retrieval-Augmented Generation (RAG), AI Agents, and Multi-Agent Orchestration**.
 
-Open notebooks/ResearchPilot_Execution.ipynb in Colab (it may be moved to your preferred notebook location). Run setup, editable install, initialization and automated tests in order. Optional live cells require network access and may use provider credentials from Colab Secrets. Review PDF URLs before downloading. Do not expose the downloader to untrusted inputs as a public service.
+The project aims to help researchers explore academic literature, discover relevant publications, analyze research papers, compare methodologies, identify potential research gaps, and generate evidence-based literature reviews.
 
-Core installation uses pyproject.toml; optional original broader environment: `%pip install -r requirements.txt -c constraints.txt` from project root. Full optional dependency installation has not been verified here. Set PROJECT_ROOT before importing the package. Call initialize_directories() before using storage. Restart runtime after changing configuration.
+ResearchPilot is being developed incrementally with an emphasis on understanding and implementing the underlying concepts before adopting high-level frameworks.
 
-Automated tests: `PYTHONPATH=src python -m unittest discover -s tests -v` (or omit PYTHONPATH after editable install). Live discovery: `python -m tests.test_discovery_smoke` from project root. No local Python required for desktop Git operations.
+**Current milestone:** Academic discovery, PDF processing and modularization implemented. Next: document chunking.
 
-Existing data layout: data/papers/pdfs, data/processed, data/processed/documents, data/vector_store, data/evaluation. Discovery returns (papers, errors); PDF batch returns (records, failures, unavailable). Future packages are placeholders only.
+## Project Objectives
 
-50 migrated automated tests passed in the build environment. Live APIs and Colab execution remain unverified. See docs/MIGRATION_MAP.md and docs/TEST_RESULTS.txt.
+- Accept research topics and objectives in natural language.
+- Generate relevant research questions and search queries.
+- Retrieve academic publications from arXiv, Semantic Scholar and OpenAlex.
+- Collect and organize research paper metadata.
+- Download and process legally accessible research papers.
+- Extract text and preserve page-level document structure and references.
+- Implement different document chunking strategies.
+- Generate embeddings and build searchable document indexes.
+- Implement vector search, keyword search, and hybrid retrieval.
+- Develop a RAG pipeline that generates answers grounded in academic literature.
+- Use AI agents to plan research, analyze papers, compare findings, and identify candidate research gaps.
+- Generate structured literature reviews with traceable citations.
+- Evaluate retrieval quality, answer faithfulness, citation accuracy, and agent performance.
+
+## Planned Architecture
+
+```text
+                 Research Objective
+                         |
+                         v
+                Research Planning
+                         |
+                         v
+                Academic Discovery
+              /          |          \
+           arXiv   Semantic Scholar  OpenAlex
+              \          |          /
+                         v
+                Metadata Processing
+                         |
+                         v
+                 PDF Acquisition
+                         |
+                         v
+                Document Processing
+                         |
+                         v
+                  Text Chunking
+                         |
+                         v
+                    Embeddings
+                         |
+                         v
+                 Document Index
+                         |
+                         v
+                 Hybrid Retrieval
+                         |
+                         v
+                  RAG Pipeline
+                         |
+                         v
+                AI Agent Workflows
+                         |
+                         v
+                Research Analysis
+                         |
+                         v
+              Literature Review Report
+```
+
+The discovery, metadata processing, PDF acquisition and page-level document processing components are implemented. Research planning and the downstream retrieval, generation and agent workflows remain planned.
+
+## Implemented Capabilities
+
+### Academic Discovery
+
+- Concurrent searches across arXiv, Semantic Scholar and OpenAlex.
+- Validated research paper metadata using Pydantic.
+- Metadata normalization, duplicate detection and merging across providers.
+- HTTP retry handling and provider-level error reporting.
+- JSONL persistence and query-based caching, including partial-result handling.
+
+### PDF Acquisition and Document Processing
+
+- Identification of candidate PDF URLs.
+- PDF downloading, validation and caching.
+- Page-level text extraction using PyMuPDF.
+- Text cleaning and structured document persistence with page references.
+- Batch processing with reporting of failures and skipped documents.
+
+### Modular Python Architecture
+
+- Independent discovery and document processing packages.
+- Centralized configuration, shared models and reusable utilities.
+- Explicit module imports and editable package installation.
+- Independent automated tests and a lightweight Colab execution notebook.
+
+## Technology Stack
+
+| Component | Technologies | Status |
+|---|---|---|
+| Programming Language | Python | Implemented |
+| Development Environment | Google Colab, Google Drive | In use |
+| Data Validation | Pydantic, Pydantic Settings | Implemented |
+| Academic Discovery | arXiv API, Semantic Scholar API, OpenAlex API | Implemented |
+| HTTP and Persistence | Requests, JSON, JSONL | Implemented |
+| PDF Processing | PyMuPDF | Implemented |
+| Automated Testing | unittest, unittest.mock | Implemented |
+| Data Processing | NumPy, Pandas | Planned for downstream stages |
+| Embeddings | Sentence Transformers | Planned |
+| Vector Database | ChromaDB | Planned |
+| Keyword Retrieval | BM25 | Planned |
+| LLMs | Hugging Face models and APIs | Planned |
+| Agent Orchestration | Custom implementation, LangChain, LangGraph | Planned |
+| User Interface | Gradio | Planned |
+| Deployment | Hugging Face Spaces | Planned |
+| Version Control | Git and GitHub | In use |
+
+*The technology stack may evolve as development progresses.*
+
+## Development Roadmap
+
+ResearchPilot is being developed in independent modules. Each module will be implemented and tested before integration.
+
+| Phase | Milestone | Status |
+|---|---|---|
+| 1 | Academic paper discovery and metadata processing | Completed |
+| 2 | PDF acquisition and document processing | Completed |
+| 2.9 | Modularization and refactoring | Implemented; final Git checkpoint pending |
+| 3 | Document chunking | Next |
+| 4 | Embeddings and vector storage | Planned |
+| 5 | Advanced retrieval and RAG | Planned |
+| 6 | AI agents and multi-agent orchestration | Planned |
+| 7 | Evaluation and optimization | Planned |
+| 8 | Application development and deployment | Planned |
+
+- [x] Project planning and architecture
+- [x] Initial development environment setup
+- [x] Project directory structure
+- [x] Configuration and credential management
+- [x] Research paper data model
+- [x] arXiv API integration
+- [x] Semantic Scholar API integration
+- [x] OpenAlex API integration
+- [x] Metadata normalization and deduplication
+- [x] Metadata persistence and discovery caching
+- [x] PDF acquisition and processing
+- [x] PDF validation and caching
+- [x] Text extraction and page-level document structure preservation
+- [x] Modular Python package and automated test migration
+- [ ] Document chunking strategies
+- [ ] Embedding generation
+- [ ] Custom vector search implementation
+- [ ] ChromaDB integration
+- [ ] BM25 keyword retrieval
+- [ ] Hybrid retrieval
+- [ ] Reranking
+- [ ] RAG pipeline
+- [ ] RAG evaluation
+- [ ] Custom AI agent implementation
+- [ ] Research planning agent
+- [ ] Literature analysis agent
+- [ ] Multi-agent orchestration
+- [ ] LangChain and LangGraph integration
+- [ ] Literature review generation
+- [ ] Gradio interface
+- [ ] Hugging Face Spaces deployment
+- [ ] End-to-end evaluation
+
+## Development Philosophy
+
+ResearchPilot follows a learning-first development approach.
+
+Rather than immediately relying on frameworks, important concepts will initially be implemented from scratch to understand their internal working.
+
+Examples include:
+
+- Implementing cosine similarity before using a vector database.
+- Building top-k document retrieval before adopting advanced retrievers.
+- Developing a basic ReAct agent before using LangChain agents.
+- Understanding workflow state and routing before implementing LangGraph.
+- Evaluating individual components before integrating the complete system.
+
+The goal is to develop both a functional research assistant and a practical understanding of modern AI research systems.
+
+## Development Environment
+
+The project is developed using Google Colab to take advantage of its accessible computing resources. Core application logic resides in independent Python modules stored on Google Drive, while notebooks are used for execution, experimentation and testing. A desktop repository is maintained for Git and GitHub synchronization; local Python installation is not required for this workflow.
+
+The planned deployment platform is Hugging Face Spaces, with Hugging Face ZeroGPU considered for selected GPU-intensive operations where supported.
+
+### Initial Setup
+
+Clone the repository if maintaining a local Git copy:
+
+```bash
+git clone https://github.com/nisarsidiki/research-pilot.git
+cd research-pilot
+```
+
+For Colab development, copy the project files into `MyDrive/ResearchPilot/` on Google Drive, preserving the directory structure. Open `notebooks/ResearchPilot_Execution.ipynb` in Colab, or use the following setup cells.
+
+Mount Google Drive and configure the project root:
+
+```python
+from google.colab import drive
+from pathlib import Path
+import os
+
+drive.mount("/content/drive")
+PROJECT_ROOT = Path("/content/drive/MyDrive/ResearchPilot")
+os.environ["PROJECT_ROOT"] = str(PROJECT_ROOT)
+os.chdir(PROJECT_ROOT)
+```
+
+Install the package and its current dependencies in editable mode:
+
+```python
+%pip install -e /content/drive/MyDrive/ResearchPilot
+```
+
+Refresh package discovery in the running Colab interpreter after installation:
+
+```python
+import site
+import importlib
+
+for directory in site.getsitepackages():
+    site.addsitedir(directory)
+
+importlib.invalidate_caches()
+```
+
+Configure optional `S2_API_KEY` and `HF_TOKEN` in Colab Secrets, granting notebook access as needed. Load them before importing application modules:
+
+```python
+from google.colab import userdata
+
+for key in ("S2_API_KEY", "HF_TOKEN"):
+    try:
+        value = userdata.get(key)
+        if value:
+            os.environ[key] = value
+    except Exception:
+        print(f"Optional secret {key} unavailable")
+
+from research_pilot.config import initialize_directories
+initialize_directories()
+```
+
+The current package dependencies are declared in `pyproject.toml`. Additional dependencies for future phases will be introduced as required. See `requirements.txt` and `constraints.txt` for dependency management files.
+
+### Example Usage
+
+```python
+from research_pilot.discovery.service import get_papers
+from research_pilot.document_processing.candidates import filter_pdf_candidates
+from research_pilot.document_processing.pipeline import process_papers
+
+papers, errors = get_papers("retrieval augmented generation security", per_source=8)
+candidates, unavailable = filter_pdf_candidates(papers)
+print(f"Discovered: {len(papers)}, PDF candidates: {len(candidates)}")
+
+# Review the candidate URL and access permissions before downloading.
+if candidates:
+    print(candidates[0].pdf_url)
+```
+
+After reviewing the candidate, process it in a separate cell:
+
+```python
+if candidates:
+    records, failures, skipped = process_papers(candidates[:1])
+    print("Processed:", len(records), "Failures:", failures)
+```
+
+## Project Structure
+
+```text
+research-pilot/
+├── src/
+│   └── research_pilot/
+│       ├── __init__.py
+│       ├── config.py
+│       ├── models.py
+│       ├── utils/
+│       │   ├── http.py
+│       │   └── storage.py
+│       ├── discovery/
+│       │   ├── arxiv.py
+│       │   ├── semantic_scholar.py
+│       │   ├── openalex.py
+│       │   ├── deduplication.py
+│       │   ├── cache.py
+│       │   └── service.py
+│       ├── document_processing/
+│       │   ├── candidates.py
+│       │   ├── downloader.py
+│       │   ├── validator.py
+│       │   ├── cache.py
+│       │   ├── extractor.py
+│       │   ├── cleaner.py
+│       │   └── pipeline.py
+│       ├── retrieval/
+│       ├── agents/
+│       ├── workflows/
+│       ├── evaluation/
+│       └── reporting/
+├── notebooks/
+│   └── ResearchPilot_Execution.ipynb
+├── tests/
+│   ├── test_discovery_unit.py
+│   ├── test_discovery_integration.py
+│   ├── test_discovery_smoke.py
+│   └── test_pdf_pipeline.py
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── MIGRATION_MAP.md
+│   └── TEST_RESULTS.txt
+├── app/                       # Future application
+├── data/                      # Runtime data (not committed)
+│   ├── papers/
+│   │   └── pdfs/
+│   ├── processed/
+│   │   └── documents/
+│   ├── vector_store/
+│   └── evaluation/
+├── pyproject.toml
+├── requirements.txt
+├── constraints.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+Package initialization files are omitted from subdirectories for brevity. Future subsystems are initialized but not yet implemented. Runtime directories are created by the configuration module.
+
+Research datasets, downloaded papers, processed documents, vector indexes, and API credentials should not be committed to the public repository.
+
+## Testing and Validation
+
+Run the automated tests from the project root after package installation:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+In Colab, the execution notebook runs the same test suite using a Python subprocess.
+
+| Test suite | Recorded migration result |
+|---|---:|
+| Discovery unit tests | 31/31 passed |
+| Discovery integration tests | 13/13 passed |
+| PDF pipeline tests | 6/6 passed |
+| Total automated regression tests | 50/50 passed |
+
+The original notebook also recorded 10 successful live discovery smoke checks. Following modularization, live discovery and PDF processing were successfully exercised in Colab, including a PDF with 27 extracted pages. Live checks depend on external provider availability and are separate from the automated regression suite.
+
+Further technical details are available in [Architecture](docs/ARCHITECTURE.md), [Migration Map](docs/MIGRATION_MAP.md), and [Test Results](docs/TEST_RESULTS.txt).
+
+## Responsible Research and Limitations
+
+ResearchPilot is intended to assist academic research, not replace critical evaluation by researchers.
+
+- Research findings must be verified against original publications.
+- Citations must refer to actual supporting evidence.
+- Potential research gaps are suggestions based on the available literature, not automatically proven gaps.
+- PDF acquisition must respect copyright, open-access licenses, and source-provider terms.
+- Model-generated summaries and conclusions may contain errors and require verification.
+- Academic provider coverage, API availability and PDF accessibility may vary.
+- Page-level text extraction does not guarantee accurate reconstruction of complex layouts or scanned documents.
+
+## Project Status
+
+**Current Stage:** Modular Academic Discovery and PDF Processing (Phase 2.9)
+
+The academic discovery and document processing pipelines have been implemented and migrated into a modular Python package. Editable installation, live academic discovery and PDF processing have been verified in Google Colab. The final Git checkpoint is pending.
+
+**Next Stage:** Phase 3 — Document Chunking. This stage will introduce chunking strategies, overlap, metadata preservation and preparation for embedding generation. Retrieval, RAG and agent-based workflows remain future milestones.
+
+## Author
+
+**Nisar Ahmed Siddiqui**
+
+Computer Science | Artificial Intelligence | Machine Learning | Research
+
+---
+
+*ResearchPilot – Making academic research more intelligent, organized, and accessible.*
