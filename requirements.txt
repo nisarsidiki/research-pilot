@@ -1,11 +1,12 @@
+python-dotenv
 requests
-pydantic
-pydantic-settings
+pydantic>=2
+pydantic-settings>=2
+pymupdf
 pandas
 numpy
 matplotlib
 tqdm
-pymupdf
 sentence-transformers
 rank-bm25
 chromadb

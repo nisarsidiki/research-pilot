@@ -1,0 +1,2 @@
+# Architecture
+The execution notebook configures environment and invokes discovery/service and document_processing/pipeline. Discovery service coordinates provider modules, deduplication and cache. PDF pipeline coordinates candidate filtering, PDF cache/download/validation, extraction, cleaning and atomic JSONL storage. Shared configuration and ResearchPaper model live at package root. Imports do not trigger network requests or directory creation. Storage initialization is explicit. Existing cache keys and JSONL schemas are preserved.

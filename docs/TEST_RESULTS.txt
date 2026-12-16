@@ -1,0 +1,55 @@
+test_cached_search (test_discovery_integration.TestDiscoveryIntegration.test_cached_search) ... ok
+test_different_queries (test_discovery_integration.TestDiscoveryIntegration.test_different_queries) ... ok
+test_different_search_limits (test_discovery_integration.TestDiscoveryIntegration.test_different_search_limits) ... ok
+test_empty_search_results (test_discovery_integration.TestDiscoveryIntegration.test_empty_search_results) ... ok
+test_failed_refresh (test_discovery_integration.TestDiscoveryIntegration.test_failed_refresh) ... ok
+test_initial_search (test_discovery_integration.TestDiscoveryIntegration.test_initial_search) ... ok
+test_invalid_query (test_discovery_integration.TestDiscoveryIntegration.test_invalid_query) ... ok
+test_invalid_search_limit (test_discovery_integration.TestDiscoveryIntegration.test_invalid_search_limit) ... ok
+test_normalized_query_cache (test_discovery_integration.TestDiscoveryIntegration.test_normalized_query_cache) ... ok
+test_partial_failure (test_discovery_integration.TestDiscoveryIntegration.test_partial_failure) ... ok
+test_recovery_after_failure (test_discovery_integration.TestDiscoveryIntegration.test_recovery_after_failure) ... ok
+test_reload_partial_cache (test_discovery_integration.TestDiscoveryIntegration.test_reload_partial_cache) ... ok
+test_successful_refresh (test_discovery_integration.TestDiscoveryIntegration.test_successful_refresh) ... ok
+test_arxiv_normalization (test_discovery_unit.TestResearchPilot.test_arxiv_normalization) ... ok
+test_arxiv_query_builder (test_discovery_unit.TestResearchPilot.test_arxiv_query_builder) ... ok
+test_cache_id_format (test_discovery_unit.TestResearchPilot.test_cache_id_format) ... ok
+test_conflicting_dois (test_discovery_unit.TestResearchPilot.test_conflicting_dois) ... ok
+test_different_papers (test_discovery_unit.TestResearchPilot.test_different_papers) ... ok
+test_different_queries_different_cache_ids (test_discovery_unit.TestResearchPilot.test_different_queries_different_cache_ids) ... ok
+test_different_search_limits (test_discovery_unit.TestResearchPilot.test_different_search_limits) ... ok
+test_doi_normalization (test_discovery_unit.TestResearchPilot.test_doi_normalization) ... ok
+test_duplicate_by_arxiv_id (test_discovery_unit.TestResearchPilot.test_duplicate_by_arxiv_id) ... ok
+test_duplicate_by_doi (test_discovery_unit.TestResearchPilot.test_duplicate_by_doi) ... ok
+test_duplicate_by_paper_id (test_discovery_unit.TestResearchPilot.test_duplicate_by_paper_id) ... ok
+test_duplicate_by_title (test_discovery_unit.TestResearchPilot.test_duplicate_by_title) ... ok
+test_empty_deduplication (test_discovery_unit.TestResearchPilot.test_empty_deduplication) ... ok
+test_existing_metadata_preserved (test_discovery_unit.TestResearchPilot.test_existing_metadata_preserved) ... ok
+test_exponential_backoff (test_discovery_unit.TestResearchPilot.test_exponential_backoff) ... ok
+test_metadata_merging (test_discovery_unit.TestResearchPilot.test_metadata_merging) ... ok
+test_missing_abstract (test_discovery_unit.TestResearchPilot.test_missing_abstract) ... ok
+test_non_retryable_error (test_discovery_unit.TestResearchPilot.test_non_retryable_error) ... ok
+test_openalex_abstract_reconstruction (test_discovery_unit.TestResearchPilot.test_openalex_abstract_reconstruction) ... ok
+test_original_objects_unchanged (test_discovery_unit.TestResearchPilot.test_original_objects_unchanged) ... ok
+test_query_normalization (test_discovery_unit.TestResearchPilot.test_query_normalization) ... ok
+test_retry_after_header (test_discovery_unit.TestResearchPilot.test_retry_after_header) ... ok
+test_retry_connection_error (test_discovery_unit.TestResearchPilot.test_retry_connection_error) ... ok
+test_retry_exhaustion (test_discovery_unit.TestResearchPilot.test_retry_exhaustion) ... ok
+test_retry_http_429 (test_discovery_unit.TestResearchPilot.test_retry_http_429) ... ok
+test_retry_server_error (test_discovery_unit.TestResearchPilot.test_retry_server_error) ... ok
+test_retry_timeout (test_discovery_unit.TestResearchPilot.test_retry_timeout) ... ok
+test_same_query_same_cache_id (test_discovery_unit.TestResearchPilot.test_same_query_same_cache_id) ... ok
+test_successful_http_request (test_discovery_unit.TestResearchPilot.test_successful_http_request) ... ok
+test_title_normalization (test_discovery_unit.TestResearchPilot.test_title_normalization) ... ok
+test_untitled_papers (test_discovery_unit.TestResearchPilot.test_untitled_papers) ... ok
+test_cache_and_refresh (test_pdf_pipeline.TestPDFPipeline.test_cache_and_refresh) ... ok
+test_candidates (test_pdf_pipeline.TestPDFPipeline.test_candidates) ... ok
+test_cleaning (test_pdf_pipeline.TestPDFPipeline.test_cleaning) ... ok
+test_invalid_pdf (test_pdf_pipeline.TestPDFPipeline.test_invalid_pdf) ... ok
+test_partial_batch (test_pdf_pipeline.TestPDFPipeline.test_partial_batch) ... ok
+test_persistence (test_pdf_pipeline.TestPDFPipeline.test_persistence) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.044s
+
+OK
