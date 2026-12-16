@@ -1,0 +1,11 @@
+requests
+pydantic
+pydantic-settings
+pandas
+numpy
+matplotlib
+tqdm
+pymupdf
+sentence-transformers
+rank-bm25
+chromadb
