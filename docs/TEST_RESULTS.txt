@@ -1,3 +1,18 @@
+test_bad_page (test_chunking.TestChunking.test_bad_page) ... ok
+test_coverage (test_chunking.TestChunking.test_coverage) ... ok
+test_empty (test_chunking.TestChunking.test_empty) ... ok
+test_fixed (test_chunking.TestChunking.test_fixed) ... ok
+test_identity (test_chunking.TestChunking.test_identity) ... ok
+test_invalid (test_chunking.TestChunking.test_invalid) ... ok
+test_long_unbroken (test_chunking.TestChunking.test_long_unbroken) ... ok
+test_overlap (test_chunking.TestChunking.test_overlap) ... ok
+test_roundtrip (test_chunking.TestChunking.test_roundtrip) ... ok
+test_config_directory (test_chunking.TestChunkingIntegration.test_config_directory) ... ok
+test_default_token (test_chunking.TestChunkingIntegration.test_default_token) ... ok
+test_fixed_does_not_load_tokenizer (test_chunking.TestChunkingIntegration.test_fixed_does_not_load_tokenizer) ... ok
+test_invalid_source_file (test_chunking.TestChunkingIntegration.test_invalid_source_file) ... ok
+test_phase2_file_to_chunk_roundtrip (test_chunking.TestChunkingIntegration.test_phase2_file_to_chunk_roundtrip) ... ok
+test_real_counter_contract (test_chunking.TestChunkingIntegration.test_real_counter_contract) ... ok
 test_cached_search (test_discovery_integration.TestDiscoveryIntegration.test_cached_search) ... ok
 test_different_queries (test_discovery_integration.TestDiscoveryIntegration.test_different_queries) ... ok
 test_different_search_limits (test_discovery_integration.TestDiscoveryIntegration.test_different_search_limits) ... ok
@@ -50,6 +65,18 @@ test_partial_batch (test_pdf_pipeline.TestPDFPipeline.test_partial_batch) ... ok
 test_persistence (test_pdf_pipeline.TestPDFPipeline.test_persistence) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 0.044s
+Ran 65 tests in 0.038s
 
 OK
+
+Real source verification:
+fixed {'chunks': 153, 'coverage': 1.0, 'redundancy': 1.0, 'mean_chars': 735.0522875816994, 'max_chars': 800}
+sliding {'chunks': 179, 'coverage': 1.0, 'redundancy': 1.2027333434107217, 'mean_chars': 755.659217877095, 'max_chars': 800}
+sentence {'chunks': 200, 'coverage': 1.0, 'redundancy': 1.2307425553293083, 'mean_chars': 692.065, 'max_chars': 800}
+hierarchical {'chunks': 203, 'coverage': 1.0, 'redundancy': 1.2347438713176777, 'mean_chars': 684.0541871921182, 'max_chars': 800}
+Saved hierarchical chunks: exact regeneration match 203
+Persist/reload and filename compatibility: hierarchical
+Saved token chunks: {'chunks': 243, 'coverage': 1.0, 'redundancy': 1.2880947511626046, 'mean_chars': 596.1440329218107, 'max_chars': 800, 'max_tokens': 220, 'over_budget': 0} (stored counts, not fresh tokenization)
+Persist/reload and filename compatibility: token
+
+Fresh model download/tokenization and API checks pending in Colab.

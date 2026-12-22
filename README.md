@@ -6,7 +6,7 @@ The project aims to help researchers explore academic literature, discover relev
 
 ResearchPilot is being developed incrementally with an emphasis on understanding and implementing the underlying concepts before adopting high-level frameworks.
 
-**Current milestone:** Academic discovery, PDF processing and modularization implemented. Next: document chunking.
+**Current milestone:** Academic discovery, PDF processing and document chunking implemented. Next: embeddings and vector storage, after Phase 3 Colab regression and Git checkpoint.
 
 ## Project Objectives
 
@@ -71,7 +71,7 @@ ResearchPilot is being developed incrementally with an emphasis on understanding
               Literature Review Report
 ```
 
-The discovery, metadata processing, PDF acquisition and page-level document processing components are implemented. Research planning and the downstream retrieval, generation and agent workflows remain planned.
+The discovery, metadata processing, PDF acquisition, page-level document processing and document chunking components are implemented. Research planning and the downstream retrieval, generation and agent workflows remain planned.
 
 ## Implemented Capabilities
 
@@ -91,9 +91,18 @@ The discovery, metadata processing, PDF acquisition and page-level document proc
 - Text cleaning and structured document persistence with page references.
 - Batch processing with reporting of failures and skipped documents.
 
+### Document Chunking
+
+- Fixed-size, sliding-window, sentence-aware, hierarchical and token-budget-aware strategies.
+- Immutable chunks with physical PDF page numbers and exact cleaned-text offsets.
+- Deterministic source, configuration and chunk identifiers; JSONL round trips.
+- Token-aware default using the MiniLM tokenizer (220-token experimental budget).
+- Structural metrics for coverage, redundancy and token-limit compliance.
+- On the original 27-page experiment: 243 token-aware chunks, 100% nonblank-page coverage, 0 recorded token-budget violations. This does not establish retrieval superiority.
+
 ### Modular Python Architecture
 
-- Independent discovery and document processing packages.
+- Independent discovery, document processing and chunking packages.
 - Centralized configuration, shared models and reusable utilities.
 - Explicit module imports and editable package installation.
 - Independent automated tests and a lightweight Colab execution notebook.
@@ -109,7 +118,8 @@ The discovery, metadata processing, PDF acquisition and page-level document proc
 | HTTP and Persistence | Requests, JSON, JSONL | Implemented |
 | PDF Processing | PyMuPDF | Implemented |
 | Automated Testing | unittest, unittest.mock | Implemented |
-| Data Processing | NumPy, Pandas | Planned for downstream stages |
+| Data Processing | NumPy, Pandas | Pandas used for chunking comparisons |
+| Document Chunking | Python, dataclasses, Transformers tokenizer | Implemented |
 | Embeddings | Sentence Transformers | Planned |
 | Vector Database | ChromaDB | Planned |
 | Keyword Retrieval | BM25 | Planned |
@@ -129,9 +139,9 @@ ResearchPilot is being developed in independent modules. Each module will be imp
 |---|---|---|
 | 1 | Academic paper discovery and metadata processing | Completed |
 | 2 | PDF acquisition and document processing | Completed |
-| 2.9 | Modularization and refactoring | Implemented; final Git checkpoint pending |
-| 3 | Document chunking | Next |
-| 4 | Embeddings and vector storage | Planned |
+| 2.9 | Modularization and refactoring | Completed |
+| 3 | Document chunking | Implemented; modular Colab validation pending |
+| 4 | Embeddings and vector storage | Next |
 | 5 | Advanced retrieval and RAG | Planned |
 | 6 | AI agents and multi-agent orchestration | Planned |
 | 7 | Evaluation and optimization | Planned |
@@ -151,7 +161,10 @@ ResearchPilot is being developed in independent modules. Each module will be imp
 - [x] PDF validation and caching
 - [x] Text extraction and page-level document structure preservation
 - [x] Modular Python package and automated test migration
-- [ ] Document chunking strategies
+- [x] Document chunking strategies
+- [x] Token-budget enforcement and page-level chunk provenance
+- [x] Chunk persistence and structural evaluation
+- [x] Phase 3 modular implementation and offline regression
 - [ ] Embedding generation
 - [ ] Custom vector search implementation
 - [ ] ChromaDB integration
@@ -219,7 +232,7 @@ os.chdir(PROJECT_ROOT)
 Install the package and its current dependencies in editable mode:
 
 ```python
-%pip install -e /content/drive/MyDrive/ResearchPilot
+%pip install -e "/content/drive/MyDrive/ResearchPilot[lab]"
 ```
 
 Refresh package discovery in the running Colab interpreter after installation:
@@ -277,6 +290,27 @@ if candidates:
     print("Processed:", len(records), "Failures:", failures)
 ```
 
+### Chunk an existing processed document
+
+The integrated notebook lists processed-document files so you can select the desired paper. The token-based strategy is used by default. The first run may download tokenizer files.
+
+```python
+from research_pilot.config import DOCUMENT_DIR
+from research_pilot.retrieval.chunking import (
+    load_processed_document, process_document, evaluate, read_chunks
+)
+
+files = sorted(p for p in DOCUMENT_DIR.glob("*.jsonl")
+               if p.name != "latest_errors.jsonl")
+if files:
+    record = load_processed_document(files[0])  # select the desired document
+    chunks, path, status = process_document(record)
+    print(evaluate(record, chunks))
+    assert read_chunks(path) == chunks
+```
+
+Production chunk files live under `data/processed/chunks/` by default. Experimental lab files stay in `data/processed/chunk_lab/`. A repeat run verifies the reconstructed records and reuses the file when unchanged; it does not skip chunk generation. Tokenizer revision `main` preserves the experiment's identity convention; pin a verified revision before building a durable index.
+
 ## Project Structure
 
 ```text
@@ -305,6 +339,14 @@ research-pilot/
 │       │   ├── cleaner.py
 │       │   └── pipeline.py
 │       ├── retrieval/
+│       │   └── chunking/
+│       │       ├── models.py
+│       │       ├── identity.py
+│       │       ├── strategies.py
+│       │       ├── tokenizer.py
+│       │       ├── cache.py
+│       │       ├── evaluation.py
+│       │       └── pipeline.py
 │       ├── agents/
 │       ├── workflows/
 │       ├── evaluation/
@@ -315,17 +357,20 @@ research-pilot/
 │   ├── test_discovery_unit.py
 │   ├── test_discovery_integration.py
 │   ├── test_discovery_smoke.py
-│   └── test_pdf_pipeline.py
+│   ├── test_pdf_pipeline.py
+│   └── test_chunking.py
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── MIGRATION_MAP.md
-│   └── TEST_RESULTS.txt
+│   ├── TEST_RESULTS.txt
+│   └── PHASE_3_MIGRATION.md
 ├── app/                       # Future application
 ├── data/                      # Runtime data (not committed)
 │   ├── papers/
 │   │   └── pdfs/
 │   ├── processed/
-│   │   └── documents/
+│   │   ├── documents/
+│   │   └── chunks/
 │   ├── vector_store/
 │   └── evaluation/
 ├── pyproject.toml
@@ -355,9 +400,13 @@ In Colab, the execution notebook runs the same test suite using a Python subproc
 | Discovery unit tests | 31/31 passed |
 | Discovery integration tests | 13/13 passed |
 | PDF pipeline tests | 6/6 passed |
-| Total automated regression tests | 50/50 passed |
+| Original chunking tests | 9/9 passed |
+| Additional chunking integration tests | 6/6 passed |
+| Total automated regression tests | 65/65 passed |
 
 The original notebook also recorded 10 successful live discovery smoke checks. Following modularization, live discovery and PDF processing were successfully exercised in Colab, including a PDF with 27 extracted pages. Live checks depend on external provider availability and are separate from the automated regression suite.
+
+The Phase 3 migration revalidated the four character strategies on the supplied processed paper and checked the 243 saved token chunks for source slices, offsets, stored token counts and filename compatibility. Fresh tokenizer execution and dependency installation remain to be verified in Colab.
 
 Further technical details are available in [Architecture](docs/ARCHITECTURE.md), [Migration Map](docs/MIGRATION_MAP.md), and [Test Results](docs/TEST_RESULTS.txt).
 
@@ -375,11 +424,11 @@ ResearchPilot is intended to assist academic research, not replace critical eval
 
 ## Project Status
 
-**Current Stage:** Modular Academic Discovery and PDF Processing (Phase 2.9)
+**Current Stage:** Modular Document Chunking (Phase 3)
 
-The academic discovery and document processing pipelines have been implemented and migrated into a modular Python package. Editable installation, live academic discovery and PDF processing have been verified in Google Colab. The final Git checkpoint is pending.
+Phases 1, 2 and 2.9 are working in Colab. Phase 3 was implemented and tested in the learning notebook and migrated into the modular package. Offline regression tests passed; rerun the integrated notebook in Colab and commit the verified patch.
 
-**Next Stage:** Phase 3 — Document Chunking. This stage will introduce chunking strategies, overlap, metadata preservation and preparation for embedding generation. Retrieval, RAG and agent-based workflows remain future milestones.
+**Next Stage:** Phase 4 — Embeddings and Vector Storage. We will verify the model input limit, generate embeddings and develop vector retrieval before integrating ChromaDB. Advanced RAG and agent workflows remain future milestones.
 
 ## Author
 

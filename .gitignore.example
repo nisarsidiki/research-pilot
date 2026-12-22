@@ -5,3 +5,7 @@ __pycache__/
 *.egg-info/
 data/
 .ipynb_checkpoints/
+
+# Phase 3 outputs (covered by data/ above)
+data/processed/chunks/
+data/processed/chunk_lab/

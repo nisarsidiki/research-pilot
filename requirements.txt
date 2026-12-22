@@ -10,3 +10,4 @@ tqdm
 sentence-transformers
 rank-bm25
 chromadb
+transformers>=4.45,<5
